@@ -5,6 +5,7 @@ const { rateLimit } = require('express-rate-limit');
 const config = require('./config');
 const { rotaNaoEncontrada, tratarErros } = require('./middlewares/erros');
 const authRoutes = require('./routes/authRoutes');
+const consertoRoutes = require('./routes/consertoRoutes');
 
 const LIMITES_PADRAO = {
   login: { windowMs: 15 * 60 * 1000, limit: 20 },
@@ -38,6 +39,7 @@ function createApp({ limites = {} } = {}) {
 
   app.use('/auth/login', limitador(config_limites.login));
   app.use('/auth', authRoutes);
+  app.use('/consertos', consertoRoutes);
 
   app.use(rotaNaoEncontrada);
   app.use(tratarErros);
