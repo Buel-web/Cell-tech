@@ -7,12 +7,17 @@ const OBRIGATORIO = {
   invalid_type_error: 'Deve ser um texto',
 };
 
+// O PostgreSQL não aceita o byte nulo em textos; sem esta checagem ele viraria erro 500.
+const semByteNulo = (valor) => !valor.includes('\u0000');
+const MENSAGEM_BYTE_NULO = 'Contém caractere inválido';
+
 function texto(min, max) {
   return z
     .string(OBRIGATORIO)
     .trim()
     .min(min, min === 1 ? 'Campo obrigatório' : `Use ao menos ${min} caracteres`)
-    .max(max, `Use no máximo ${max} caracteres`);
+    .max(max, `Use no máximo ${max} caracteres`)
+    .refine(semByteNulo, MENSAGEM_BYTE_NULO);
 }
 
 const telefone = z.string(OBRIGATORIO).transform((valor, ctx) => {
@@ -51,7 +56,7 @@ const editarConserto = criarConserto
   });
 
 const listarConsertos = z.object({
-  q: z.string().trim().max(100).optional(),
+  q: z.string().trim().max(100).refine(semByteNulo, MENSAGEM_BYTE_NULO).optional(),
   status: z.enum(STATUS).optional(),
 });
 
@@ -59,6 +64,11 @@ const alterarStatus = z
   .object({ status: z.enum(STATUS, { errorMap: () => ({ message: 'Status inválido' }) }) })
   .strict();
 
-const id = z.coerce.number().int().positive().max(2147483647);
+// Só dígitos: "1e0", "0x1", "+1", "1.0" e " 1" não valem como identificador.
+const id = z
+  .string()
+  .regex(/^\d{1,10}$/)
+  .transform(Number)
+  .pipe(z.number().int().positive().max(2147483647));
 
 module.exports = { login, criarConserto, editarConserto, listarConsertos, alterarStatus, id };
