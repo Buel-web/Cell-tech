@@ -24,4 +24,14 @@ function prepararAvisoDePronto(conserto) {
   return { mensagem, link: `https://wa.me/${telefone}?text=${encodeURIComponent(mensagem)}` };
 }
 
-module.exports = { montarMensagemPronto, prepararAvisoDePronto };
+// Campos que a resposta da API acrescenta quando o conserto está Pronto.
+function avisoParaResposta(conserto) {
+  const aviso = prepararAvisoDePronto(conserto);
+  if (aviso) return { whatsapp: aviso };
+  return {
+    whatsapp: null,
+    avisoWhatsapp: 'Telefone do cliente inválido: corrija o telefone para enviar o aviso',
+  };
+}
+
+module.exports = { montarMensagemPronto, prepararAvisoDePronto, avisoParaResposta };

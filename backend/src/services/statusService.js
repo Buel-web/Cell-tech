@@ -28,18 +28,11 @@ async function alterar({ lojaId, usuarioId, consertoId, statusNovo }) {
   }
 
   const atualizado = await consertoService.obter(lojaId, consertoId);
-  const resposta = { ...atualizado };
-
   // RF08 e RN06: ao ficar Pronto, devolve a mensagem de WhatsApp para a loja enviar ao cliente.
   if (statusNovo === STATUS_PRONTO) {
-    const aviso = notificacaoService.prepararAvisoDePronto(atualizado);
-    resposta.whatsapp = aviso;
-    if (!aviso) {
-      resposta.avisoWhatsapp =
-        'Telefone do cliente inválido: corrija o telefone para enviar o aviso';
-    }
+    return { ...atualizado, ...notificacaoService.avisoParaResposta(atualizado) };
   }
-  return resposta;
+  return atualizado;
 }
 
 module.exports = { alterar };
