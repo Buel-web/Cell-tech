@@ -55,6 +55,10 @@ const listarConsertos = z.object({
   status: z.enum(STATUS).optional(),
 });
 
+const alterarStatus = z
+  .object({ status: z.enum(STATUS, { errorMap: () => ({ message: 'Status inválido' }) }) })
+  .strict();
+
 const id = z.coerce.number().int().positive().max(2147483647);
 
-module.exports = { login, criarConserto, editarConserto, listarConsertos, id };
+module.exports = { login, criarConserto, editarConserto, listarConsertos, alterarStatus, id };
