@@ -18,7 +18,7 @@ function abrir(rota) {
 describe('Consulta pública', () => {
   beforeEach(() => vi.clearAllMocks());
 
-  it('mostra o andamento do conserto ao consultar o código', async () => {
+  it('TW-08 mostra o andamento do conserto ao consultar o código', async () => {
     api.get.mockResolvedValue({
       data: {
         codigo: 'K7M2QX9A',
@@ -38,7 +38,7 @@ describe('Consulta pública', () => {
     expect(screen.getAllByText('Pronto').length).toBeGreaterThan(0);
   });
 
-  it('mostra erro quando o código não existe', async () => {
+  it('TW-09 mostra erro quando o código não existe', async () => {
     api.get.mockRejectedValue({
       response: { status: 404, data: { erro: 'Código não encontrado' } },
     });
@@ -46,7 +46,7 @@ describe('Consulta pública', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent('Código não encontrado');
   });
 
-  it('mostra aviso de falta de conexão', async () => {
+  it('TW-10 mostra aviso de falta de conexão', async () => {
     api.get.mockRejectedValue(new Error('Network Error'));
     abrir('/consulta/ABCDEFGH');
     expect(await screen.findByRole('alert')).toHaveTextContent(/sem conexão/i);
