@@ -8,7 +8,7 @@ Projeto acadêmico, Macro Entrega 3 (desenvolvimento, integração e garantia da
 
 ```text
 cell-tech/
-├── backend/   API (Node.js, Express, Prisma, PostgreSQL)
+├── backend/   API (Node.js, Express, PostgreSQL com o driver pg)
 ├── web/       Site (React, Vite)
 └── docs/      Notas do desenvolvimento
 ```
@@ -31,7 +31,7 @@ createdb celltech_test -O celltech
 cd backend
 cp .env.example .env        # ajuste DATABASE_URL e defina um JWT_SECRET próprio
 npm install
-npx prisma migrate deploy   # cria as tabelas
+npm run db:migrate        # cria as tabelas (migrações em backend/migrations)
 npm run db:seed             # cria a loja e o usuário inicial
 npm run dev                 # http://localhost:3333
 ```
