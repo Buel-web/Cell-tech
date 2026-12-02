@@ -1,6 +1,7 @@
 const schemas = require('../validators/schemas');
 const { lerId } = require('../validators/lerId');
 const consertoService = require('../services/consertoService');
+const statusService = require('../services/statusService');
 
 async function criar(req, res) {
   const dados = schemas.criarConserto.parse(req.body);
@@ -27,4 +28,15 @@ async function editar(req, res) {
   res.json(await consertoService.editar(req.usuario.lojaId, lerId(req), dados));
 }
 
-module.exports = { criar, listar, obter, editar };
+async function alterarStatus(req, res) {
+  const { status } = schemas.alterarStatus.parse(req.body);
+  const resultado = await statusService.alterar({
+    lojaId: req.usuario.lojaId,
+    usuarioId: req.usuario.id,
+    consertoId: lerId(req),
+    statusNovo: status,
+  });
+  res.json(resultado);
+}
+
+module.exports = { criar, listar, obter, editar, alterarStatus };

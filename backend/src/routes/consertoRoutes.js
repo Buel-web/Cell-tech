@@ -12,5 +12,6 @@ router.post('/', rotaAssincrona(consertoController.criar));
 router.get('/', rotaAssincrona(consertoController.listar));
 router.get('/:id', rotaAssincrona(consertoController.obter));
 router.patch('/:id', rotaAssincrona(consertoController.editar));
+router.post('/:id/status', rotaAssincrona(consertoController.alterarStatus));
 
 module.exports = router;
