@@ -2,6 +2,8 @@ const schemas = require('../validators/schemas');
 const { lerId } = require('../validators/lerId');
 const consertoService = require('../services/consertoService');
 const statusService = require('../services/statusService');
+const notificacaoService = require('../services/notificacaoService');
+const { STATUS_PRONTO } = require('../domain/status');
 
 async function criar(req, res) {
   const dados = schemas.criarConserto.parse(req.body);
@@ -19,8 +21,13 @@ async function listar(req, res) {
   res.json({ consertos });
 }
 
+// Conserto Pronto também traz o aviso de WhatsApp, para a loja poder enviá-lo ao reabrir a tela.
 async function obter(req, res) {
-  res.json(await consertoService.obter(req.usuario.lojaId, lerId(req)));
+  const conserto = await consertoService.obter(req.usuario.lojaId, lerId(req));
+  if (conserto.statusAtual === STATUS_PRONTO) {
+    return res.json({ ...conserto, ...notificacaoService.avisoParaResposta(conserto) });
+  }
+  return res.json(conserto);
 }
 
 async function editar(req, res) {

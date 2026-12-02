@@ -134,6 +134,16 @@ describe('Aviso de WhatsApp quando fica Pronto (RF08, RN06)', () => {
     );
   });
 
+  test('TC-59 ao reabrir um conserto Pronto, o aviso continua disponível; nos outros status, não', async () => {
+    const antes = await detalhe(tokenA, conserto.id);
+    await mudarStatus(tokenA, conserto.id, 'Pronto');
+    const depois = await detalhe(tokenA, conserto.id);
+
+    expect(antes.body.whatsapp).toBeUndefined();
+    expect(depois.body.whatsapp.link).toMatch(/^https:\/\/wa\.me\/5583999990000\?text=/);
+    expect(depois.body.whatsapp.mensagem).toContain(conserto.codigo);
+  });
+
   test('TC-41 outros status não geram aviso', async () => {
     const res = await mudarStatus(tokenA, conserto.id, 'Em conserto');
     expect(res.body.whatsapp).toBeUndefined();
