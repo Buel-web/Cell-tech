@@ -1,4 +1,4 @@
-require('dotenv').config();
+require('dotenv').config({ quiet: true });
 
 function obrigatoria(nome) {
   const valor = process.env[nome];
