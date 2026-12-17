@@ -81,7 +81,7 @@ git clone https://github.com/Buel-web/Cell-tech.git
 cd Cell-tech
 ```
 
-### 2. Banco de dados
+### 2. Banco de dados.
 
 Crie o usuário e os bancos. No Linux ou macOS:
 
