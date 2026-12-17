@@ -1,0 +1,12 @@
+M1 (RN08) remover o filtro de loja na busca por id
+   resultado: 2 failed, 86 passed, 88 total
+   testes que detectaram: TC-26, TC-36
+M2 (busca) não escapar o curinga %
+   resultado: 1 failed, 87 passed, 88 total
+   testes que detectaram: TC-23
+M3 (RN05) permitir alterar conserto Entregue
+   resultado: 1 failed, 87 passed, 88 total
+   testes que detectaram: TC-39
+M4 (RN07) devolver o telefone na consulta pública
+   resultado: 1 failed, 87 passed, 88 total
+   testes que detectaram: TC-47

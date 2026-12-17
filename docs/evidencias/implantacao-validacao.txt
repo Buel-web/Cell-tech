@@ -1,0 +1,23 @@
+Validação da implantação em modo de produção (executada em 17/12/2026, localmente, não na hospedagem)
+Ambiente: NODE_ENV=production, API com 'npm run start:prod' (migra, cria usuário, sobe), site compilado com 'npm run build' e servido por 'vite preview', PostgreSQL 16, navegador Chromium (Playwright).
+Os avisos 401 e 404 no console do navegador são provocados de propósito (senha errada e código inexistente).
+
+OK    home redireciona para a consulta pública
+OK    RN03: rota da loja sem login redireciona para /login
+OK    senha errada mostra mensagem
+OK    máscara de telefone aplicada
+OK    conserto 1 cadastrado com código 7C6ZNFRK
+OK    conserto 2 cadastrado com código 4X3W7REU
+OK    conserto 3 cadastrado com código ANKU2SMH
+OK    RN06: botão de WhatsApp com telefone e mensagem
+OK    mensagem traz o nome e o código
+OK    busca por nome filtra a lista
+OK    filtro por status funciona
+OK    RN05: conserto Entregue não permite nova troca na tela
+OK    sair volta ao login
+OK    RN07: consulta pública não mostra nome, telefone nem defeito
+OK    consulta mostra o status atual
+OK    link direto /consulta/CODIGO funciona após recarregar
+OK    código inexistente mostra mensagem
+OK    celular: sem rolagem horizontal
+OK    sem erros inesperados no console (401 e 404 provocados de propósito são ignorados)

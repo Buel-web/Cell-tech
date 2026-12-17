@@ -1,0 +1,159 @@
+FAIL tests/robustez.test.js
+  ● Entradas estranhas devem ser recusadas com 400, nunca causar erro 500 › TC-54 byte nulo (\u0000) em um campo de texto do cadastro
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 500
+
+      32 |       .set(auth)
+      33 |       .send({ ...CONSERTO_VALIDO, defeito: 'Tela\u0000 trincada' });
+    > 34 |     expect(res.status).toBe(400);
+         |                        ^
+      35 |   });
+      36 |
+      37 |   test('TC-55 byte nulo na busca da listagem', async () => {
+
+      at Object.toBe (tests/robustez.test.js:34:24)
+
+  ● Entradas estranhas devem ser recusadas com 400, nunca causar erro 500 › TC-55 byte nulo na busca da listagem
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 500
+
+      37 |   test('TC-55 byte nulo na busca da listagem', async () => {
+      38 |     const res = await request(app).get('/consertos').query({ q: 'ab\u0000c' }).set(auth);
+    > 39 |     expect(res.status).toBe(400);
+         |                        ^
+      40 |   });
+      41 |
+      42 |   test('TC-56 byte nulo na edição de um conserto', async () => {
+
+      at Object.toBe (tests/robustez.test.js:39:24)
+
+  ● Entradas estranhas devem ser recusadas com 400, nunca causar erro 500 › TC-56 byte nulo na edição de um conserto
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 500
+
+      45 |       .set(auth)
+      46 |       .send({ modelo: 'A\u0000B' });
+    > 47 |     expect(res.status).toBe(400);
+         |                        ^
+      48 |   });
+      49 |
+      50 |   test.each(['1e0', '0x1', '+1', '1.0', ' 1', '01e0'])(
+
+      at Object.toBe (tests/robustez.test.js:47:24)
+
+  ● Entradas estranhas devem ser recusadas com 400, nunca causar erro 500 › TC-57 identificador "1e0" não é um número inteiro comum e deve ser recusado
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 200
+
+      54 |         .get(`/consertos/${encodeURIComponent(identificador)}`)
+      55 |         .set(auth);
+    > 56 |       expect(res.status).toBe(400);
+         |                          ^
+      57 |     },
+      58 |   );
+      59 |
+
+      at toBe (tests/robustez.test.js:56:26)
+
+  ● Entradas estranhas devem ser recusadas com 400, nunca causar erro 500 › TC-57 identificador "0x1" não é um número inteiro comum e deve ser recusado
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 200
+
+      54 |         .get(`/consertos/${encodeURIComponent(identificador)}`)
+      55 |         .set(auth);
+    > 56 |       expect(res.status).toBe(400);
+         |                          ^
+      57 |     },
+      58 |   );
+      59 |
+
+      at toBe (tests/robustez.test.js:56:26)
+
+  ● Entradas estranhas devem ser recusadas com 400, nunca causar erro 500 › TC-57 identificador "+1" não é um número inteiro comum e deve ser recusado
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 200
+
+      54 |         .get(`/consertos/${encodeURIComponent(identificador)}`)
+      55 |         .set(auth);
+    > 56 |       expect(res.status).toBe(400);
+         |                          ^
+      57 |     },
+      58 |   );
+      59 |
+
+      at toBe (tests/robustez.test.js:56:26)
+
+  ● Entradas estranhas devem ser recusadas com 400, nunca causar erro 500 › TC-57 identificador "1.0" não é um número inteiro comum e deve ser recusado
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 200
+
+      54 |         .get(`/consertos/${encodeURIComponent(identificador)}`)
+      55 |         .set(auth);
+    > 56 |       expect(res.status).toBe(400);
+         |                          ^
+      57 |     },
+      58 |   );
+      59 |
+
+      at toBe (tests/robustez.test.js:56:26)
+
+  ● Entradas estranhas devem ser recusadas com 400, nunca causar erro 500 › TC-57 identificador " 1" não é um número inteiro comum e deve ser recusado
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 200
+
+      54 |         .get(`/consertos/${encodeURIComponent(identificador)}`)
+      55 |         .set(auth);
+    > 56 |       expect(res.status).toBe(400);
+         |                          ^
+      57 |     },
+      58 |   );
+      59 |
+
+      at toBe (tests/robustez.test.js:56:26)
+
+  ● Entradas estranhas devem ser recusadas com 400, nunca causar erro 500 › TC-57 identificador "01e0" não é um número inteiro comum e deve ser recusado
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 200
+
+      54 |         .get(`/consertos/${encodeURIComponent(identificador)}`)
+      55 |         .set(auth);
+    > 56 |       expect(res.status).toBe(400);
+         |                          ^
+      57 |     },
+      58 |   );
+      59 |
+
+      at toBe (tests/robustez.test.js:56:26)
+
+Test Suites: 1 failed, 1 total
+Tests:       9 failed, 1 passed, 10 total
+Snapshots:   0 total
+Time:        0.792 s, estimated 1 s
+Ran all test suites matching tests/robustez.test.js.

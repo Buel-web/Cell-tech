@@ -1,0 +1,50 @@
+# Blueprint de implantação na Render (https://render.com): banco, API e site.
+# Os valores marcados com sync: false são pedidos no painel da Render na primeira criação.
+databases:
+  - name: celltech-db
+    plan: free
+    databaseName: celltech
+    user: celltech
+
+services:
+  - type: web
+    runtime: node
+    name: celltech-api
+    rootDir: backend
+    buildCommand: npm ci
+    startCommand: npm run start:prod
+    healthCheckPath: /saude
+    plan: free
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: celltech-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: TRUST_PROXY
+        value: "1"
+      - key: CORS_ORIGIN
+        sync: false # endereço do site, ex.: https://celltech-site.onrender.com
+      - key: SEED_PASSWORD
+        sync: false # senha do usuário inicial (mínimo 8 caracteres)
+      - key: SEED_EMAIL
+        sync: false
+      - key: SEED_NOME
+        value: Dono da loja
+      - key: SEED_LOJA_NOME
+        value: Cell Tech
+
+  - type: web
+    runtime: static
+    name: celltech-site
+    rootDir: web
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+    routes:
+      - type: rewrite # permite abrir /consulta/CODIGO direto pelo link
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_API_URL
+        sync: false # endereço da API, ex.: https://celltech-api.onrender.com
